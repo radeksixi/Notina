@@ -1,0 +1,670 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: radial-gradient(ellipse at 50% 42%, #1d1842 0%, #10112b 52%, #070816 100%);
+  color: #f8f7ff;
+  font-family:
+    'Nunito',
+    'Quicksand',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.notina-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.notina-app.theme-cosmos {
+  background: radial-gradient(ellipse at 50% 42%, #1d1842 0%, #10112b 52%, #070816 100%);
+}
+
+.notina-app.theme-ocean {
+  background: radial-gradient(ellipse at 50% 38%, #0f4466 0%, #07263d 52%, #03101d 100%);
+}
+
+.notina-app.theme-candy {
+  background: radial-gradient(ellipse at 50% 38%, #54267a 0%, #2f1754 52%, #150c2e 100%);
+}
+
+.canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---- Top Bar ---- */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 14px 8px;
+  pointer-events: none;
+  z-index: 20;
+  gap: 8px;
+}
+
+.top-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(20, 21, 50, 0.62);
+  border: 1px solid rgba(255, 245, 214, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #fff6dc;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: conic-gradient(#ffd166, #ff6b8b, #b975ff, #54a6ff, #3be382, #ffd166);
+  box-shadow: 0 0 10px #ffd166;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 21, 50, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn.active {
+  background: rgba(255, 209, 102, 0.24);
+  border-color: rgba(255, 209, 102, 0.72);
+}
+
+.icon-btn.heartbeat-on {
+  background: rgba(255, 107, 139, 0.3);
+  border-color: rgba(255, 138, 165, 0.85);
+  animation: heartPulse 0.64s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(255, 107, 139, 0.35);
+  }
+  50% {
+    transform: scale(1.09);
+    box-shadow: 0 0 22px rgba(255, 107, 139, 0.72);
+  }
+}
+
+/* ---- Floating Story & Catch-the-Light Banner ---- */
+.status-banner {
+  position: absolute;
+  top: calc(max(12px, env(safe-area-inset-top)) + 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 19;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(18, 19, 48, 0.82);
+  border: 1.5px solid rgba(255, 214, 118, 0.65);
+  box-shadow: 0 0 26px rgba(255, 209, 102, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff6dc;
+  white-space: nowrap;
+}
+
+.game-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.game-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.game-dot.done {
+  background: #3be382;
+  box-shadow: 0 0 8px #3be382;
+  transform: scale(1.15);
+}
+
+.game-dot.current {
+  background: #ffd166;
+  box-shadow: 0 0 10px #ffd166;
+  transform: scale(1.25);
+}
+
+/* ---- Firefly Music-Box Preset Pills ---- */
+.preset-bar {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: min(100%, 440px);
+}
+
+.preset-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 6px 6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 22, 54, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e6ebff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.preset-pill:active {
+  transform: scale(0.93);
+}
+
+.preset-pill.active {
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.28), rgba(185, 117, 255, 0.3));
+  border-color: rgba(255, 221, 136, 0.85);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 209, 102, 0.28);
+}
+
+.choice-grid-instruments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+/* ---- Floating Note Pop Badge ---- */
+.note-toast {
+  position: absolute;
+  top: calc(max(12px, env(safe-area-inset-top)) + 54px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 18;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: rgba(16, 17, 42, 0.72);
+  border: 2px solid var(--note-color, #ffd166);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--note-color, #ffd166) 55%, transparent);
+  backdrop-filter: blur(8px);
+  animation: notePop 0.9s ease forwards;
+}
+
+@keyframes notePop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.75) translateY(6px);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06) translateY(0);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.94) translateY(-8px);
+  }
+}
+
+/* ---- Bottom Area (Contextual Controls + Main 4-Mode Dock) ---- */
+.bottom-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px max(12px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  z-index: 20;
+}
+
+.context-bar {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 22, 54, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f4f5ff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.pill-btn:active {
+  transform: scale(0.93);
+}
+
+.pill-btn.active {
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.28), rgba(84, 166, 255, 0.28));
+  border-color: rgba(255, 221, 136, 0.85);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+  color: #fff9e6;
+}
+
+.context-bar.compact-row {
+  gap: 5px;
+}
+
+.context-bar.compact-row .pill-btn {
+  padding: 7px 9px;
+  font-size: 12.5px;
+}
+
+.pill-btn.recording-btn {
+  background: linear-gradient(135deg, rgba(255, 72, 102, 0.45), rgba(255, 130, 80, 0.35));
+  border-color: #ff5c7c;
+  color: #ffffff;
+  animation: recPulse 0.9s ease-in-out infinite;
+}
+
+.pill-btn.looping-btn {
+  background: linear-gradient(135deg, rgba(59, 227, 130, 0.3), rgba(46, 230, 230, 0.25));
+  border-color: #3be382;
+  color: #ffffff;
+}
+
+@keyframes recPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(255, 92, 124, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255, 92, 124, 0.95);
+  }
+}
+
+.pill-btn.aum-btn {
+  min-height: 50px;
+  padding: 10px 26px;
+  font-size: 16px;
+  background: linear-gradient(135deg, rgba(185, 117, 255, 0.32), rgba(255, 209, 102, 0.34));
+  border-color: rgba(255, 232, 168, 0.65);
+}
+
+.pill-btn.aum-btn.active {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.62), rgba(185, 117, 255, 0.58));
+  box-shadow: 0 0 32px rgba(255, 214, 118, 0.68);
+}
+
+/* ---- Morph Slider Card (Star <-> Torus) ---- */
+.slider-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 400px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(18, 20, 50, 0.78);
+  border: 1.5px solid rgba(255, 230, 164, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.slider-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.toy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd166 0%, #ff6b8b 45%, #54a6ff 100%);
+  outline: none;
+  touch-action: pan-x;
+}
+
+.toy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #ffd166;
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.85);
+  cursor: pointer;
+}
+
+.toy-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #ffd166;
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.85);
+  cursor: pointer;
+}
+
+.hint-chip {
+  pointer-events: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 20, 50, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  font-weight: 700;
+  color: #dbe4ff;
+  backdrop-filter: blur(8px);
+}
+
+/* ---- Main 4-Mode Bottom Dock ---- */
+.mode-dock {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: min(100%, 440px);
+  padding: 8px;
+  border-radius: 26px;
+  background: rgba(15, 17, 44, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 60px;
+  padding: 6px 4px;
+  border-radius: 19px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: rgba(235, 238, 255, 0.72);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.dock-btn:active {
+  transform: scale(0.92);
+}
+
+.dock-btn.active {
+  background: linear-gradient(150deg, rgba(255, 209, 102, 0.24), rgba(185, 117, 255, 0.24));
+  border-color: rgba(255, 224, 146, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.22);
+}
+
+.dock-icon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.dock-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Settings Drawer ---- */
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 18, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.drawer-sheet {
+  width: min(100%, 440px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #1b1c42 0%, #121332 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  padding: 18px 16px 20px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-sheet::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff5d6;
+}
+
+.setting-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a9b4df;
+}
+
+.choice-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.choice-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.choice-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e8ff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.choice-card.active {
+  border-color: #ffd166;
+  background: rgba(255, 209, 102, 0.2);
+  color: #ffffff;
+}
+
+.choice-emoji {
+  font-size: 22px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.switch-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbe2ff;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.switch-btn.on {
+  background: rgba(59, 227, 130, 0.28);
+  border-color: #3be382;
+  color: #ffffff;
+}
+
+.setting-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #c5d0f8;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(84, 166, 255, 0.12);
+  border: 1px solid rgba(84, 166, 255, 0.28);
+}
+
+.install-pwa-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 214, 118, 0.72);
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.28), rgba(185, 117, 255, 0.28));
+  color: #fff9e6;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
